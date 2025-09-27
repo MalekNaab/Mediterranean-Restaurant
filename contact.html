@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Mesa — Contact</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand">La Buena Mesa</div>
+      <button class="menu-toggle" id="menuToggle4" aria-label="menu">☰</button>
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks4">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <a href="contact.html" class="cta">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section">
+      <h2 style="color:var(--text)">Contact & Reservations</h2>
+      <p class="muted">Reserve online or call — for large parties please email or phone ahead.</p>
+
+      <div style="height:12px"></div>
+
+      <div class="content-row">
+        <div>
+          <form id="contactForm" class="card contact-form">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" placeholder="Email" type="email" required />
+            <input id="phone" placeholder="Phone (optional)" />
+            <textarea id="message" rows="5" placeholder="Message / reservation details" required></textarea>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="color:var(--text)">Contact Details</h3>
+            <p class="muted">La Buena Mesa — 12 Food Street, London</p>
+            <p><strong>Tel:</strong> 020 1234 5678</p>
+            <p><strong>Email:</strong> info@labuenamesa.example</p>
+            <div style="height:10px"></div>
+            <h4 style="color:var(--text)">Opening Hours</h4>
+            <p class="muted">Mon–Fri 12:00–22:00 · Sat–Sun 11:30–23:00</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year4"></span> La Buena Mesa</footer>
+
+  <script>
+    document.getElementById('year4').textContent = new Date().getFullYear();
+    document.getElementById('menuToggle4').addEventListener('click', ()=> document.getElementById('navLinks4').classList.toggle('show'));
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Please fill all required fields'); return; }
+      alert(`Thanks ${name}! We'll get back to you soon.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>

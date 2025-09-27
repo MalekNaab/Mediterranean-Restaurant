@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Mesa — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand">La Buena Mesa</div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="menu">☰</button>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a href="contact.html" class="cta">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner container">
+        <div class="kicker">Mediterranean • Seasonal • Nightly</div>
+        <h1>Warm nights. Honest food. A modern Mediterranean table.</h1>
+        <p>Wood-fired grill, market-driven plates, and a candlelit atmosphere designed for conversation. Drop in or reserve a table.</p>
+        <div style="display:flex;gap:12px;margin-top:6px">
+          <a class="cta" href="menu.html">See Menu</a>
+          <a class="nav-links" href="contact.html" style="color:var(--text);padding:10px 14px;background:transparent;border-radius:12px;border:1px solid rgba(255,255,255,0.03);text-decoration:none">Reserve</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="content-row">
+        <div>
+          <div class="card">
+            <h3 style="color:var(--text)">Welcome</h3>
+            <p style="color:var(--muted)">La Buena Mesa blends coastal Mediterranean flavours with seasonal British produce — bold spices, clean technique, warm hospitality.</p>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card">
+            <h3 style="color:var(--text)">Chef's Promise</h3>
+            <p style="color:var(--muted)">We partner with small farms & fishermen and keep waste low — menus rotate to highlight the best ingredients available each week.</p>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card" style="text-align:center">
+            <h3 style="color:var(--text)">Open</h3>
+            <p style="color:var(--muted)">Mon–Fri · 12:00–22:00</p>
+            <p style="color:var(--muted)">Sat–Sun · 11:30–23:00</p>
+            <div style="height:12px"></div>
+            <a class="cta" href="contact.html">Reserve Now</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 style="color:var(--text)">Featured</h2>
+      <div class="menu-grid" style="margin-top:12px">
+        <div class="menu-item">
+          <h4>Grilled Octopus <span class="price">£19</span></h4>
+          <p class="muted">Charred lemon, fennel salad, smoked paprika oil</p>
+        </div>
+        <div class="menu-item">
+          <h4>Charred Lamb Rump <span class="price">£21</span></h4>
+          <p class="muted">Smashed potatoes, rosemary jus</p>
+        </div>
+        <div class="menu-item">
+          <h4>Roasted Roots (VE) <span class="price">£13</span></h4>
+          <p class="muted">Harissa yogurt, hazelnut crumb</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 style="color:var(--text)">A quick look</h2>
+      <div class="card">
+        <video controls playsinline style="width:100%;border-radius:12px;display:block">
+          <source src="assets/restaurant-tour.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> La Buena Mesa — 12 Food Street, London</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', ()=> navLinks.classList.toggle('show'));
+  </script>
+</body>
+</html>

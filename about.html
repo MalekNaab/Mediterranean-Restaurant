@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Mesa — About</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* small extra styles for gallery/lightbox preview */
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+    .gallery img { width:100%; height:110px; object-fit:cover; border-radius:8px; cursor:pointer; border:1px solid rgba(255,255,255,0.03); transition:transform 180ms; }
+    .gallery img:hover{ transform:scale(1.03); }
+    /* lightbox */
+    .lightbox { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.75); z-index:9999; }
+    .lightbox img { max-width:92%; max-height:86%; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,0.8); }
+    .timeline { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+    .timeline .item { padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.02); }
+    @media(max-width:880px){ .gallery { grid-template-columns:repeat(2,1fr); } .gallery img{ height:90px } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand">La Buena Mesa</div>
+      <button class="menu-toggle" id="menuToggle2" aria-label="menu">☰</button>
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks2">
+          <a href="index.html">Home</a>
+          <a href="about.html" class="active">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a href="contact.html" class="cta">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro + mission -->
+    <section class="container section reveal">
+      <h2 style="color:var(--text)">About La Buena Mesa</h2>
+      <p class="muted">La Buena Mesa brings the relaxed coastal flavours of the Mediterranean to the city — a seasonal, ingredient-first kitchen where honest technique meets bold char and simple presentations.</p>
+
+      <div style="height:12px"></div>
+
+      <div class="content-row">
+        <div>
+          <div class="card reveal">
+            <h3 style="color:var(--text)">Our Mission</h3>
+            <p class="muted">We celebrate vibrant produce, heritage recipes, and the hospitality of coastal tables. Everything on our menu is designed to be shared and to highlight the best of the season.</p>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="card reveal">
+            <h3 style="color:var(--text)">Sourcing & Sustainability</h3>
+            <p class="muted">We work with small regional farms, artisanal producers and local fishers. Our commitments:</p>
+            <ul class="muted" style="margin-top:8px;line-height:1.6">
+              <li>Seasonal menus so ingredients are used at peak flavour</li>
+              <li>Minimal waste — nose-to-tail & root-to-leaf where possible</li>
+              <li>Responsible fisheries and traceable supply chains</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card reveal center">
+            <h3 style="color:var(--text)">Private Dining</h3>
+            <p class="muted">Intimate private dining for up to 18 guests — custom menus and paired wine flights available.</p>
+            <div style="height:10px"></div>
+            <a class="cta" href="contact.html">Enquire</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chef -->
+    <section class="container section reveal">
+      <h3 style="color:var(--text)">Meet the Chef</h3>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+        <div>
+          <p class="muted">Head Chef <strong>María Costa</strong> trained across the Mediterranean and London, bringing techniques from coastal kitchens — grilling over olive-wood, preserving with citrus & salt, and balancing bold spices with delicate produce.</p>
+
+          <p class="muted" style="margin-top:8px"><em>"Cooking for me is about seasonality and generosity — a plate should invite sharing and conversation." — María</em></p>
+
+          <h4 style="color:var(--text);margin-top:12px">Chef's Signature</h4>
+          <p class="muted">Expect house-fermented condiments, punchy herb sauces and a small selection of live-fire dishes that change weekly.</p>
+        </div>
+
+        <div>
+          <div class="card reveal">
+            <img src="assets/dining-2.jpg" alt="Chef & kitchen" style="width:100%;height:180px;object-fit:cover;border-radius:8px" />
+            <div style="height:10px"></div>
+            <p class="muted">The open kitchen encourages conversation — a place to watch the craft unfold.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slideshow + Gallery -->
+    <section class="container section">
+      <div class="reveal">
+        <h3 style="color:var(--text)">The Space</h3>
+        <p class="muted">An intimate dining room with textured walls, candlelight and coastal touches — warm tones and reclaimed wood create a restful atmosphere.</p>
+      </div>
+
+      <div class="slideshow reveal" id="slideshow" style="margin-top:12px">
+        <img src="assets/dining-1.jpg" class="show" alt="dining 1" />
+        <img src="assets/dining-2.jpg" alt="dining 2" />
+        <img src="assets/dining-3.jpg" alt="dining 3" />
+        <div class="controls">
+          <div class="control-btn" id="prev">◀</div>
+          <div class="dots" id="dots"></div>
+          <div class="control-btn" id="next">▶</div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:14px">
+        <div class="kicker">Gallery</div>
+        <div class="gallery" id="gallery">
+          <img src="assets/dining-1.jpg" alt="gallery 1" />
+          <img src="assets/dining-2.jpg" alt="gallery 2" />
+          <img src="assets/dining-3.jpg" alt="gallery 3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline & Awards -->
+    <section class="container section reveal">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <div>
+          <h3 style="color:var(--text)">Our Story</h3>
+          <div class="timeline">
+            <div class="item reveal">
+              <strong>2018</strong> — La Buena Mesa opens as a small neighbourhood kitchen focused on seasonal sharing plates.
+            </div>
+            <div class="item reveal">
+              <strong>2019</strong> — Introduced live-fire grilling nights and weekend brunch service.
+            </div>
+            <div class="item reveal">
+              <strong>2021</strong> — Launched sustainability sourcing program with local partners.
+            </div>
+            <div class="item reveal">
+              <strong>2023</strong> — Expanded private dining and regular chef collaboration dinners.
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card reveal">
+            <h4 style="color:var(--text)">Press & Awards</h4>
+            <ul class="muted" style="margin-top:8px;line-height:1.6">
+              <li>Shortlisted — Best Neighbourhood Restaurant, Local Food Awards 2022</li>
+              <li>Featured — "Top New Mediterranean Spots" — City Magazine</li>
+              <li>Regular collaborator — Seasonal Supper Series</li>
+            </ul>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="card reveal">
+            <h4 style="color:var(--text)">Private Events</h4>
+            <p class="muted">Tailored menus, seated tasting, and wine pairing experiences for groups. Contact our events manager for options.</p>
+            <div style="height:8px"></div>
+            <a class="cta" href="contact.html">Plan an Event</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="container section reveal" style="text-align:center">
+      <h3 style="color:var(--text)">Visit Us</h3>
+      <p class="muted">12 Food Street, London — Open daily for lunch & dinner. Walk-ins welcome; we recommend booking for weekends and larger groups.</p>
+      <div style="height:12px"></div>
+      <a class="cta" href="contact.html">Reserve a Table</a>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="y2"></span> La Buena Mesa</footer>
+
+  <!-- Lightbox element -->
+  <div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="Preview" id="lightboxImg" /></div>
+
+  <script>
+    // small nav toggle
+    document.getElementById('menuToggle2').addEventListener('click', ()=> document.getElementById('navLinks2').classList.toggle('show'));
+    document.getElementById('y2').textContent = new Date().getFullYear();
+
+    // Slideshow (same as before)
+    (function(){
+      const slides = Array.from(document.querySelectorAll('#slideshow img'));
+      const dotsWrap = document.getElementById('dots');
+      let idx = 0, timer = null;
+      if(!slides.length) return;
+
+      slides.forEach((_,i)=>{
+        const d = document.createElement('div');
+        d.className = 'dot' + (i===0 ? ' active' : '');
+        d.addEventListener('click', ()=> show(i));
+        dotsWrap.appendChild(d);
+      });
+      const dots = Array.from(dotsWrap.children);
+
+      function show(i){
+        slides.forEach((s,j)=> s.classList.toggle('show', j===i));
+        dots.forEach((d,j)=> d.classList.toggle('active', j===i));
+        idx = i;
+      }
+      function next(){ show((idx+1)%slides.length); }
+      function prev(){ show((idx-1+slides.length)%slides.length); }
+
+      document.getElementById('next').addEventListener('click', ()=> { next(); reset(); });
+      document.getElementById('prev').addEventListener('click', ()=> { prev(); reset(); });
+
+      function start(){ timer = setInterval(next, 4500); }
+      function reset(){ clearInterval(timer); start(); }
+
+      start();
+    })();
+
+    // Gallery lightbox (simple)
+    (function(){
+      const galleryImgs = Array.from(document.querySelectorAll('#gallery img'));
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+
+      galleryImgs.forEach(img=>{
+        img.addEventListener('click', ()=>{
+          lbImg.src = img.src;
+          lightbox.style.display = 'flex';
+          lightbox.setAttribute('aria-hidden','false');
+        });
+      });
+
+      lightbox.addEventListener('click', ()=> {
+        lightbox.style.display = 'none';
+        lightbox.setAttribute('aria-hidden','true');
+        lbImg.src = '';
+      });
+    })();
+
+    // Reveal animations
+    (function(){
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
+      if(!reveals.length) return;
+
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
